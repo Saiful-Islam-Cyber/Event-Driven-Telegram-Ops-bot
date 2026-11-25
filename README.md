@@ -13,7 +13,7 @@ A Telegram bot built with Python (`python-telegram-bot`) to monitor server healt
 
 1. **Clone the repository**
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/Saiful-Islam-Cyber/Event-Driven-Telegram-Ops-bot
    cd telegram-ops-bot
    ```
 
