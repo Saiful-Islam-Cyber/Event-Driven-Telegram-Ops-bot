@@ -23,6 +23,7 @@ logging.basicConfig(
     format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
     level=logging.INFO,
 )
+logging.getLogger("httpx").setLevel(logging.WARNING)
 logger = logging.getLogger(__name__)
 
 
@@ -107,6 +108,9 @@ async def _background_pipeline_job(chat_id: int, status_msg_id: int, context: Co
                     document=doc_file,
                     filename=os.path.basename(result["csv_path"]),
                     caption=caption,
+                    read_timeout=30.0,
+                    write_timeout=30.0,
+                    connect_timeout=30.0,
                 )
         except Exception as e:
             logger.error(f"Pipeline execution error: {e}")
@@ -176,7 +180,17 @@ def main():
         print("Error: WHITELISTED_ADMINS is missing or invalid in .env file.")
         sys.exit(1)
 
-    app = ApplicationBuilder().token(token).build()
+    app = (
+        ApplicationBuilder()
+        .token(token)
+        .connect_timeout(30.0)
+        .read_timeout(30.0)
+        .write_timeout(30.0)
+        .pool_timeout(30.0)
+        .get_updates_connect_timeout(30.0)
+        .get_updates_read_timeout(30.0)
+        .build()
+    )
 
     app.add_handler(CommandHandler("start", start_command))
     app.add_handler(CommandHandler("sysinfo", sysinfo_command))
@@ -186,7 +200,7 @@ def main():
     app.add_error_handler(error_handler)
 
     print("Bot is running...")
-    app.run_polling()
+    app.run_polling(bootstrap_retries=5, drop_pending_updates=True)
 
 
 if __name__ == "__main__":
