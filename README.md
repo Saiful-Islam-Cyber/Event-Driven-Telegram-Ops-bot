@@ -44,3 +44,7 @@ A Telegram bot built with Python (`python-telegram-bot`) to monitor server healt
 | `/start` | Verifies admin access and opens the inline menu |
 | `/sysinfo` | Displays live host CPU/RAM/Disk stats and pipeline status |
 | `/run_pipeline` | Starts the background pipeline and sends the verified CSV report |
+
+## Live Demo Video
+
+[Watch Bot Demo Video](demobot.mp4)
