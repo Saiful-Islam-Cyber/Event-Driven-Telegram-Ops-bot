@@ -49,6 +49,8 @@ A Telegram bot built with Python (`python-telegram-bot`) to monitor server healt
 
 
 
-[https://github.com/user-attachments/assets/64673683-fd3e-40a0-a93f-fb2cb7a234a5]
+<video src="https://github.com" controls="controls" style="max-width: 730px;">
+</video>
+
 
 
